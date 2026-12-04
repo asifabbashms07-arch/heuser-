@@ -1,0 +1,317 @@
+/* ==========================================================================
+   OS Application Windows, Spotlight Overlay & Full-Frame Portrait Lightbox
+   ========================================================================== */
+
+.window-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.os-window {
+  position: absolute;
+  pointer-events: auto;
+  width: min(680px, calc(100vw - 48px));
+  max-height: min(76vh, 660px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-hairline);
+  background: linear-gradient(170deg, rgba(33, 25, 20, 0.94) 0%, rgba(17, 15, 14, 0.96) 100%);
+  box-shadow: var(--shadow-window), inset 0 1px 0 rgba(245, 234, 215, 0.1);
+  backdrop-filter: blur(24px);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  transition:
+    opacity 0.28s var(--ease-smooth),
+    transform 0.34s var(--ease-spring),
+    border-color 0.25s ease;
+}
+
+.os-window.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.os-window.is-focused {
+  border-color: var(--border-active);
+}
+
+.os-window.is-dragging {
+  transition: none;
+  user-select: none;
+}
+
+/* Draggable Window Chrome */
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: rgba(18, 14, 12, 0.72);
+  border-bottom: 1px solid var(--border-hairline);
+  cursor: grab;
+  touch-action: none;
+}
+
+.window-bar:active {
+  cursor: grabbing;
+}
+
+.window-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.window-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-bronze);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bronze-soft);
+  border: 1px solid rgba(196, 146, 90, 0.28);
+}
+
+.window-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: var(--champagne-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hairline);
+  background: rgba(232, 213, 183, 0.06);
+  color: var(--champagne-muted);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.win-btn:hover {
+  background: rgba(232, 213, 183, 0.14);
+  border-color: var(--border-active);
+  color: var(--champagne-bright);
+}
+
+.win-btn-close:hover {
+  background: rgba(196, 108, 90, 0.22);
+  border-color: rgba(224, 132, 114, 0.45);
+  color: #f7d9d4;
+}
+
+.window-body {
+  padding: 22px 24px 26px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ==========================================================================
+   Spotlight / Quick Command Overlay (Ctrl+K or /)
+   ========================================================================== */
+.spotlight-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 9, 8, 0.68);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: start center;
+  padding: min(14vh, 110px) 16px 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.spotlight-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.spotlight-panel {
+  width: min(540px, 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-active);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+  transform: translateY(-10px) scale(0.98);
+  transition: transform 0.28s var(--ease-spring);
+}
+
+.spotlight-backdrop.is-open .spotlight-panel {
+  transform: translateY(0) scale(1);
+}
+
+.spotlight-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.spotlight-prefix {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-bronze);
+}
+
+.spotlight-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--champagne-bright);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.spotlight-input::placeholder {
+  color: var(--champagne-dim);
+}
+
+.spotlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.spotlight-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--champagne);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.spotlight-item:hover,
+.spotlight-item.is-selected {
+  background: rgba(232, 213, 183, 0.09);
+  border-color: rgba(232, 213, 183, 0.16);
+}
+
+.spotlight-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--champagne-muted);
+}
+
+/* ==========================================================================
+   Full-Frame Portrait Lightbox (Preserves Original Uncropped Photograph)
+   ========================================================================== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(10, 8, 7, 0.82);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-card {
+  position: relative;
+  max-width: min(460px, 92vw);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border-active);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-window);
+}
+
+.lightbox-card img {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.lightbox-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--champagne-muted);
+}
+
+/* ==========================================================================
+   Mobile Sheet Mode for Windows
+   ========================================================================== */
+@media (max-width: 900px) {
+  .window-layer {
+    z-index: 50;
+  }
+
+  .os-window {
+    position: fixed;
+    left: 10px !important;
+    right: 10px !important;
+    top: auto !important;
+    bottom: 10px !important;
+    width: calc(100vw - 20px) !important;
+    max-height: 84dvh;
+    border-radius: 20px;
+  }
+
+  .window-bar {
+    cursor: default;
+  }
+
+  .win-btn-minimize {
+    display: none;
+  }
+
+  .window-body {
+    padding: 18px 18px 24px;
+  }
+}
