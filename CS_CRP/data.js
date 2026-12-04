@@ -11,7 +11,7 @@ window.DIGITAL_OS_DATA = {
     systemName: "The Digital Operating System",
     eyebrow: "Heuser College · CS CRP",
     roleLine: "Computer Science Student & Digital Builder",
-    portraitSrc: "./assets/images/profile-photo.jpg",
+    portraitSrc: "./profile-photo.jpg",
     portraitAlt: "Personal portrait in black t-shirt and olive cargo trousers",
     conceptExplanation:
       "The Digital Operating System reimagines a personal portfolio as a quiet, self-contained workspace rather than a linear scroll or brochure. Instead of a conventional top navigation bar, header, or footer, visitors explore through a central identity core and interactive application windows that open, layer, and focus like a bespoke desktop environment. This spatial navigation turns browsing into active discovery—letting projects, aspirations, and live utilities coexist in one cohesive studio."
@@ -20,9 +20,9 @@ window.DIGITAL_OS_DATA = {
   homework7: {
     // Replace `url` with your live Homework 7 website URL (e.g. "../Homework_7/index.html" or "https://...")
     // and set `isPlaceholder: false` once connected.
-    url: "#homework-7-url-placeholder",
-    isPlaceholder: true,
-    placeholderLabel: "[Placeholder URL — Replace with your Homework 7 link in js/data.js]",
+    url: "https://asifabbashms07-arch.github.io/Heuser/",
+    isPlaceholder: false,
+    placeholderLabel: "Open the live Homework 7 website",
     description:
       "Direct portal connecting this Digital Operating System back to my preceding Homework 7 website in the Heuser College CS CRP repository."
   },
