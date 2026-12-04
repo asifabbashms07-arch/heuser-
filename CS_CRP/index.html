@@ -1,0 +1,203 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Digital Operating System — CS CRP Portfolio</title>
+  <meta
+    name="description"
+    content="The Digital Operating System: an unconventional spatial portfolio for Heuser College CS CRP featuring interactive application windows and personal projects."
+  />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/windows.css" />
+  <link rel="stylesheet" href="./css/environments.css" />
+</head>
+
+<body>
+  <div class="os-grain" aria-hidden="true"></div>
+
+  <main class="os-canvas" aria-label="The Digital Operating System Workspace">
+    <div class="os-stage">
+
+      <!-- 01: About Me -->
+      <button type="button" class="os-node node-about" data-open-app="about">
+        <div class="node-top-row">
+          <span class="node-index">01 // ENV</span>
+          <span class="node-icon" aria-hidden="true">◈</span>
+        </div>
+        <h2 class="node-title">About Me</h2>
+        <p class="node-meta">Background, study track &amp; system specs</p>
+      </button>
+
+      <!-- 02: Projects -->
+      <button type="button" class="os-node node-projects" data-open-app="projects">
+        <div class="node-top-row">
+          <span class="node-index">02 // DIR</span>
+          <span class="node-icon" aria-hidden="true">▤</span>
+        </div>
+        <h2 class="node-title">Projects</h2>
+        <p class="node-meta">JARVIS AI, Driftwear, Memory &amp; Pomodoro</p>
+      </button>
+
+      <!-- Central Identity Interface -->
+      <section class="identity-core" aria-label="Central Identity Interface">
+
+        <div class="core-telemetry">
+          <span class="core-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>OS // ACTIVE SESSION</span>
+          </span>
+          <span id="os-clock" aria-live="polite">00:00:00</span>
+        </div>
+
+        <div class="core-portrait-row">
+          <button
+            type="button"
+            id="portrait-trigger"
+            class="portrait-frame"
+            aria-label="Inspect full-frame personal portrait"
+          >
+            <img
+              src="./assets/images/profile-photo.jpg"
+              alt="Personal portrait of the portfolio creator"
+            />
+            <span class="portrait-caption">Full Frame</span>
+          </button>
+
+          <div class="core-identity-meta">
+            <span class="core-eyebrow">Heuser College · CS CRP</span>
+            <h1 class="core-title">The Digital<br />Operating System</h1>
+            <p class="core-subtitle">Computer Science Student &amp; Digital Builder</p>
+          </div>
+        </div>
+
+        <div class="core-concept-box">
+          <span class="concept-label">System Brief · Unconventional Navigation</span>
+          <p class="concept-copy">
+            The Digital Operating System reimagines a personal portfolio as a
+            quiet, self-contained workspace rather than a linear scroll or brochure.
+            Instead of a conventional top navigation bar, header, or footer,
+            visitors explore through a central identity core and interactive
+            application windows that open, layer, and focus like a bespoke desktop
+            environment. This spatial navigation turns browsing into active
+            discovery—letting projects, aspirations, and live utilities coexist
+            in one cohesive studio.
+          </p>
+        </div>
+
+        <div class="core-actions">
+          <button type="button" id="spotlight-trigger" class="os-command-btn">
+            <span>Command Palette</span>
+            <span class="kbd-hint">Ctrl+K</span>
+          </button>
+          <span class="core-hint-text">Select any module or press 1–5</span>
+        </div>
+
+      </section>
+
+      <!-- 03: Skills & Interests -->
+      <button type="button" class="os-node node-skills" data-open-app="skills">
+        <div class="node-top-row">
+          <span class="node-index">03 // LAB</span>
+          <span class="node-icon" aria-hidden="true">◎</span>
+        </div>
+        <h2 class="node-title">Skills &amp; Interests</h2>
+        <p class="node-meta">Python, web craft &amp; creative curiosities</p>
+      </button>
+
+      <!-- 04: Aspirations -->
+      <button type="button" class="os-node node-aspirations" data-open-app="aspirations">
+        <div class="node-top-row">
+          <span class="node-index">04 // NEXT</span>
+          <span class="node-icon" aria-hidden="true">✦</span>
+        </div>
+        <h2 class="node-title">Aspirations</h2>
+        <p class="node-meta">Engineering direction &amp; long-term goals</p>
+      </button>
+
+      <!-- 05: Homework 7 — Direct External Link -->
+      <a
+        class="os-node node-hw7"
+        href="https://asifabbashms07-arch.github.io/Heuser/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Homework 7 Pattern Memory Game in a new tab"
+      >
+        <div class="node-top-row">
+          <span class="node-index">05 // PORTAL</span>
+          <span class="node-pill">LIVE WEBSITE ↗</span>
+        </div>
+        <h2 class="node-title">Homework 7</h2>
+        <p class="node-meta">Launch NEURAL ECHO — Pattern Memory Game</p>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Floating Windows -->
+  <div id="window-layer" class="window-layer" aria-live="polite"></div>
+  <div id="minimized-tray" class="minimized-tray" aria-label="Minimized Windows"></div>
+
+  <!-- Command Palette -->
+  <div
+    id="spotlight-overlay"
+    class="spotlight-backdrop"
+    aria-hidden="true"
+    role="dialog"
+    aria-label="OS Command Palette"
+  >
+    <div class="spotlight-panel">
+      <div class="spotlight-input-wrap">
+        <span class="spotlight-prefix">OS&gt;</span>
+        <input
+          id="spotlight-input"
+          class="spotlight-input"
+          type="text"
+          placeholder="Jump to environment, project, or Homework 7..."
+          autocomplete="off"
+        />
+      </div>
+      <ul id="spotlight-list" class="spotlight-list"></ul>
+    </div>
+  </div>
+
+  <!-- Portrait Lightbox -->
+  <div
+    id="portrait-lightbox"
+    class="lightbox-backdrop"
+    aria-hidden="true"
+    role="dialog"
+    aria-label="Original Uncropped Portrait"
+  >
+    <div class="lightbox-card">
+      <img
+        src="./assets/images/profile-photo.jpg"
+        alt="Unedited full-frame personal photograph"
+      />
+      <div class="lightbox-footer">
+        <span>profile-photo.jpg · Original Frame</span>
+        <button type="button" id="lightbox-close" class="ui-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular JavaScript -->
+  <script src="./js/data.js"></script>
+  <script src="./js/interactions.js"></script>
+  <script src="./js/os-core.js"></script>
+
+</body>
+</html>
+```

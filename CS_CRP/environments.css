@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Inner Environments: About, Projects (+ Live Widgets), Skills, Aspirations, HW7
+   ========================================================================== */
+
+.env-intro {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--champagne-muted);
+}
+
+.env-lead {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 1.52rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--champagne-bright);
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.spec-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: rgba(255, 248, 238, 0.025);
+}
+
+.spec-label {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+.spec-value {
+  font-size: 0.9rem;
+  color: var(--champagne-bright);
+}
+
+/* ==========================================================================
+   Projects Directory & Folder Switcher
+   ========================================================================== */
+.project-folder-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.folder-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: rgba(232, 213, 183, 0.04);
+  color: var(--champagne-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.folder-tab:hover {
+  border-color: var(--border-active);
+  color: var(--champagne-bright);
+}
+
+.folder-tab.is-active {
+  background: var(--accent-bronze-soft);
+  border-color: var(--accent-bronze);
+  color: var(--champagne-bright);
+}
+
+.project-stage-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-hairline);
+  background: rgba(16, 13, 11, 0.56);
+  animation: fadeSlide 0.26s var(--ease-spring) both;
+}
+
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.project-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--champagne-bright);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-badge.status-progress {
+  background: var(--accent-amber-soft);
+  border: 1px solid rgba(212, 162, 89, 0.34);
+  color: var(--accent-amber);
+}
+
+.status-badge.status-concept {
+  background: var(--accent-bronze-soft);
+  border: 1px solid rgba(196, 146, 90, 0.34);
+  color: #e3b47f;
+}
+
+.status-badge.status-prototype {
+  background: rgba(232, 213, 183, 0.09);
+  border: 1px solid rgba(232, 213, 183, 0.24);
+  color: var(--champagne);
+}
+
+.status-badge.status-functional {
+  background: var(--accent-sage-soft);
+  border: 1px solid rgba(143, 163, 138, 0.35);
+  color: #b4c8ae;
+}
+
+.project-summary {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--champagne);
+}
+
+.project-honesty-note {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(232, 213, 183, 0.04);
+  border-left: 2px solid var(--champagne-dim);
+  font-size: 0.83rem;
+  color: var(--champagne-muted);
+  margin-bottom: 14px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.meta-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--champagne-muted);
+}
+
+/* ==========================================================================
+   Interactive Project Widgets (Live Pomodoro & Playable Pattern Memory)
+   ========================================================================== */
+.widget-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(232, 213, 183, 0.16);
+  background: rgba(27, 20, 16, 0.68);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.widget-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+}
+
+.pomodoro-clock {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--champagne-bright);
+  margin: 4px 0 12px;
+}
+
+.widget-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ui-btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: rgba(232, 213, 183, 0.07);
+  color: var(--champagne-bright);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ui-btn:hover {
+  background: rgba(232, 213, 183, 0.15);
+  border-color: var(--border-active);
+}
+
+.ui-btn-accent {
+  background: var(--accent-bronze-soft);
+  border-color: rgba(196, 146, 90, 0.45);
+}
+
+.ui-btn-accent:hover {
+  background: rgba(196, 146, 90, 0.26);
+}
+
+/* Pattern Memory Mini Board */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 280px;
+  margin: 10px 0 12px;
+}
+
+.memory-pad {
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: rgba(232, 213, 183, 0.06);
+  color: var(--champagne-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.memory-pad:hover:not(:disabled) {
+  border-color: var(--border-active);
+}
+
+.memory-pad.is-lit {
+  background: var(--accent-bronze);
+  border-color: var(--champagne-bright);
+  color: var(--bg-charcoal);
+  transform: scale(0.96);
+}
+
+.memory-pad.is-correct {
+  background: var(--accent-sage);
+  border-color: var(--champagne-bright);
+  color: var(--bg-charcoal);
+}
+
+.memory-pad.is-wrong {
+  background: #a45448;
+  border-color: #f0b8af;
+  color: #fff;
+}
+
+/* ==========================================================================
+   Skills & Interests Environment
+   ========================================================================== */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  padding: 15px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: rgba(18, 15, 13, 0.54);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.skill-card:hover {
+  border-color: var(--border-active);
+  transform: translateY(-2px);
+}
+
+.skill-category {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bronze);
+  margin-bottom: 6px;
+}
+
+.skill-name {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--champagne-bright);
+}
+
+.skill-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--champagne-muted);
+}
+
+/* ==========================================================================
+   Aspirations Environment
+   ========================================================================== */
+.aspiration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aspiration-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 15px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background: rgba(18, 15, 13, 0.54);
+}
+
+.aspiration-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-bronze-soft);
+  border: 1px solid rgba(196, 146, 90, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-bronze);
+}
+
+.aspiration-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 500;
+  color: var(--champagne-bright);
+}
+
+.aspiration-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--champagne-muted);
+}
+
+/* ==========================================================================
+   Homework 7 Portal Environment
+   ========================================================================== */
+.hw7-portal-card {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(196, 146, 90, 0.3);
+  background: linear-gradient(155deg, rgba(40, 29, 22, 0.74), rgba(18, 15, 13, 0.84));
+}
+
+.hw7-url-box {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed rgba(232, 213, 183, 0.28);
+  background: rgba(12, 11, 10, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--champagne);
+  word-break: break-all;
+}
+
+.hw7-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-bronze);
+  background: var(--accent-bronze-soft);
+  color: var(--champagne-bright);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-spring), background-color 0.2s ease;
+}
+
+.hw7-link-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(196, 146, 90, 0.28);
+}
+
+.hw7-feedback {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--accent-amber);
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
